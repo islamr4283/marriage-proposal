@@ -1,123 +1,566 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For You ❤️</title>
+
+<title>Rakibul ❤️ Nourin</title>
 
 <style>
-body {
+* {
+    box-sizing: border-box;
     margin: 0;
-    height: 100vh;
-    overflow: hidden;
+    padding: 0;
+}
+
+body {
     font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    background: linear-gradient(135deg, #ffe4ec, #fff5f8);
+    color: #4a2630;
+    text-align: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+section {
+    min-height: 100vh;
+    padding: 40px 20px;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-.balloon {
-    position: absolute;
-    font-size: 65px;
-    animation: float 5s ease-in-out infinite;
-}
-
-.b1 { left: 8%; top: 15%; }
-.b2 { right: 8%; top: 20%; animation-delay: 1s; }
-.b3 { left: 15%; bottom: 15%; animation-delay: 2s; }
-.b4 { right: 15%; bottom: 10%; animation-delay: 1.5s; }
-
-@keyframes float {
-    0%,100% { transform: translateY(0); }
-    50% { transform: translateY(-25px); }
-}
-
-.box {
-    background: rgba(255,255,255,0.95);
+.card {
+    width: 100%;
+    max-width: 850px;
+    background: rgba(255,255,255,0.88);
     padding: 35px;
     border-radius: 25px;
-    text-align: center;
-    width: 300px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    box-shadow: 0 10px 35px rgba(0,0,0,0.12);
 }
 
-.heart {
+.hidden {
+    display: none !important;
+}
+
+/* INTRO */
+
+#intro {
+    position: relative;
+    overflow: hidden;
+}
+
+.intro-title {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.intro-heart {
     font-size: 70px;
-    animation: heartbeat 1s infinite;
+    animation: heartbeat 1.2s infinite;
+    margin-bottom: 15px;
+}
+
+.intro-text {
+    font-size: 20px;
+    margin-bottom: 30px;
 }
 
 @keyframes heartbeat {
-    50% { transform: scale(1.2); }
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+/* BALLOONS */
+
+.balloon {
+    position: fixed;
+    bottom: -120px;
+    font-size: 55px;
+    z-index: 20;
+    animation: flyUp 4s ease-in forwards;
+    pointer-events: none;
+}
+
+@keyframes flyUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-120vh) rotate(20deg);
+        opacity: 0;
+    }
+}
+
+/* STORY */
+
+h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin: 15px 0;
+}
+
+.heart {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.memories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.memory-photo {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 16px;
+    display: block;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
 }
 
 button {
+    margin-top: 25px;
+    padding: 14px 28px;
     border: none;
-    padding: 13px 25px;
-    margin: 8px;
-    border-radius: 25px;
+    border-radius: 30px;
+    background: #e75480;
+    color: white;
     font-size: 17px;
     cursor: pointer;
+    transition: 0.25s;
 }
 
-#yesBtn {
-    background: #ff4d6d;
-    color: white;
+button:hover {
+    transform: scale(1.06);
 }
 
-#noBtn {
-    background: #ddd;
+.message {
+    margin-top: 25px;
+    padding: 25px;
+    background: #fff0f5;
+    border-radius: 18px;
 }
 
-#proposal {
-    display: none;
+/* PROPOSAL */
+
+#proposal .card {
+    position: relative;
+    overflow: hidden;
+}
+
+.proposal-heart {
+    font-size: 65px;
+    animation: heartbeat 1.2s infinite;
+}
+
+.proposal-title {
+    font-size: 38px;
+    margin: 20px 0;
+}
+
+.proposal-text {
+    font-size: 20px;
+}
+
+.proposal-buttons {
+    position: relative;
+    min-height: 130px;
+    margin-top: 20px;
+}
+
+.yes-btn {
+    background: #e75480;
+}
+
+.no-btn {
+    background: #999;
+    position: relative;
+}
+
+.final-message {
+    margin-top: 30px;
+    padding: 25px;
+    background: #fff0f5;
+    border-radius: 20px;
+    animation: appear 0.8s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.heart-float {
+    position: fixed;
+    bottom: -50px;
+    font-size: 30px;
+    animation: floatHeart 4s linear forwards;
+    pointer-events: none;
+    z-index: 50;
+}
+
+@keyframes floatHeart {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 750px) {
+
+    .memories {
+        grid-template-columns: 1fr;
+    }
+
+    .memory-photo {
+        height: 280px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .intro-title {
+        font-size: 36px;
+    }
+
+    .proposal-title {
+        font-size: 30px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="balloon b1">🎈</div>
-<div class="balloon b2">🎈</div>
-<div class="balloon b3">🎈</div>
-<div class="balloon b4">🎈</div>
+<!-- INTRO -->
 
-<div class="box" id="start">
-    <div class="heart">❤️</div>
-    <h1>Hey You! 💕</h1>
-    <p>I have something special for you...</p>
-    <button onclick="openProposal()">Tap Me 💌</button>
-</div>
+<section id="intro">
+    <div class="card">
 
-<div class="box" id="proposal">
-    <div class="heart">💍</div>
-    <h1>Will You Marry Me? ❤️</h1>
-    <p>You are the person I want beside me forever. 🥰</p>
+        <div class="intro-heart">❤️</div>
 
-    <button id="yesBtn" onclick="yesAnswer()">YES ❤️</button>
-    <button id="noBtn" onclick="noAnswer()">NO 😜</button>
-</div>
+        <h1 class="intro-title">
+            Rakibul ❤️ Nourin
+        </h1>
+
+        <p class="intro-text">
+            A little story about us... 🌹
+        </p>
+
+        <button id="startBtn">
+            Continue 💕
+        </button>
+
+    </div>
+</section>
+
+
+<!-- STORY -->
+
+<section id="story" class="hidden">
+    <div class="card">
+
+        <div class="heart">❤️</div>
+
+        <h1>Our Little Story</h1>
+
+        <p>
+            Some moments become memories,
+            and some memories become a part of our heart.
+        </p>
+
+        <h2>Our Memories 📸</h2>
+
+        <div class="memories">
+
+            <img class="memory-photo"
+                 src="photo1.jpeg"
+                 alt="Our memory">
+
+            <img class="memory-photo"
+                 src="photo2.jpeg"
+                 alt="Our memory">
+
+            <img class="memory-photo"
+                 src="photo3.jpeg"
+                 alt="Our memory">
+
+        </div>
+
+        <button id="messageContinue">
+            Continue 🌹
+        </button>
+
+        <div id="message" class="message hidden">
+
+            <h2>I don't know what the future holds...</h2>
+
+            <p>
+                But I know one thing...
+                <br><br>
+                I want you to be a part of it. ❤️
+            </p>
+
+            <button id="proposalBtn">
+                One more thing... 💌
+            </button>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- PROPOSAL -->
+
+<section id="proposal" class="hidden">
+    <div class="card">
+
+        <div class="proposal-heart">💖</div>
+
+        <h1 class="proposal-title">
+            I have one question for you...
+        </h1>
+
+        <p class="proposal-text">
+            Will you be mine? 🥹❤️
+        </p>
+
+        <div class="proposal-buttons">
+
+            <button id="yesBtn" class="yes-btn">
+                YES ❤️
+            </button>
+
+            <button id="noBtn" class="no-btn">
+                NO 🙈
+            </button>
+
+        </div>
+
+        <div id="finalMessage" class="final-message hidden">
+
+            <h2>
+                You just made me the happiest person! 🥹❤️
+            </h2>
+
+            <p>
+                Then let's make many more beautiful memories together. 🌹
+                <br><br>
+                Our story is only beginning... 💕
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
 
 <script>
-function openProposal() {
-    document.getElementById("start").style.display = "none";
-    document.getElementById("proposal").style.display = "block";
+
+/* INTRO → STORY */
+
+document.getElementById("startBtn").addEventListener("click", function() {
+
+    createBalloons();
+
+    setTimeout(function() {
+
+        document.getElementById("intro").classList.add("hidden");
+        document.getElementById("story").classList.remove("hidden");
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }, 2500);
+
+});
+
+
+/* BALLOON ANIMATION */
+
+function createBalloons() {
+
+    const balloons = ["🎈", "🎈", "❤️", "🎈", "💖", "🎈"];
+
+    balloons.forEach(function(symbol, index) {
+
+        setTimeout(function() {
+
+            const balloon = document.createElement("div");
+
+            balloon.className = "balloon";
+            balloon.innerText = symbol;
+
+            balloon.style.left =
+                Math.random() * 90 + "%";
+
+            balloon.style.animationDuration =
+                (3 + Math.random() * 2) + "s";
+
+            document.body.appendChild(balloon);
+
+            setTimeout(function() {
+                balloon.remove();
+            }, 5000);
+
+        }, index * 250);
+
+    });
 }
 
-function yesAnswer() {
-    document.getElementById("proposal").innerHTML = `
-        <div class="heart">💖</div>
-        <h1>Yesssss! 🥰❤️</h1>
-        <p>I knew it! 💍💕</p>
-        <p>Forever starts now. ❤️</p>
-    `;
+
+/* STORY MESSAGE */
+
+document.getElementById("messageContinue").addEventListener("click", function() {
+
+    document.getElementById("message").classList.remove("hidden");
+
+    this.style.display = "none";
+
+});
+
+
+/* STORY → PROPOSAL */
+
+document.getElementById("proposalBtn").addEventListener("click", function() {
+
+    document.getElementById("story").classList.add("hidden");
+    document.getElementById("proposal").classList.remove("hidden");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+
+
+/* NO BUTTON */
+
+let noClicks = 0;
+
+const noBtn = document.getElementById("noBtn");
+
+const noTexts = [
+    "Are you sure? 🥺",
+    "Think again 🙈",
+    "Please? 🥹",
+    "One more chance? 🌹",
+    "Really? 😭❤️"
+];
+
+noBtn.addEventListener("click", function() {
+
+    noClicks++;
+
+    if (noClicks <= noTexts.length) {
+
+        this.innerText = noTexts[noClicks - 1];
+
+    }
+
+    /* playful movement */
+
+    const x = (Math.random() * 180) - 90;
+    const y = (Math.random() * 70) - 35;
+
+    this.style.transform =
+        "translate(" + x + "px, " + y + "px)";
+
+    if (noClicks >= 5) {
+
+        this.innerText = "Okay... I'll stop teasing 😭❤️";
+
+        this.style.transform = "none";
+
+    }
+
+});
+
+
+/* YES BUTTON */
+
+document.getElementById("yesBtn").addEventListener("click", function() {
+
+    document.getElementById("finalMessage").classList.remove("hidden");
+
+    this.style.display = "none";
+    noBtn.style.display = "none";
+
+    createHearts();
+
+});
+
+
+/* FINAL HEART ANIMATION */
+
+function createHearts() {
+
+    for (let i = 0; i < 20; i++) {
+
+        setTimeout(function() {
+
+            const heart = document.createElement("div");
+
+            heart.className = "heart-float";
+
+            heart.innerText =
+                ["❤️", "💖", "💕", "💗"][Math.floor(Math.random() * 4)];
+
+            heart.style.left =
+                Math.random() * 95 + "%";
+
+            heart.style.animationDuration =
+                (3 + Math.random() * 3) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(function() {
+                heart.remove();
+            }, 6000);
+
+        }, i * 150);
+
+    }
+
 }
 
-function noAnswer() {
-    alert("Are you sure? 🥺❤️ Try again!");
-}
 </script>
 
 </body>
 </html>
-
